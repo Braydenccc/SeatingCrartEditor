@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>座位表编辑器By Brayden</title>
+    <link rel="stylesheet" type="text/css" href="./ui.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+    <script type="text/javascript" src="./editor.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>Brayden的座位表编辑器</h1>
+    </header>
+
+    <div class="main-container">
+        <!-- 顶部控制区 -->
+        <div class="top-controls">
+            <div class="upload">
+                <label for="excelInput">导入Excel名单：</label>
+                <input type="file" id="excelInput" accept=".xlsx,.xls,.csv" />
+            </div>
+            <div class="marker-section">
+                <h4>功能区：</h4>
+                <div class="function-options">
+                    <label class="marker-option">
+                        <input type="radio" name="person-select" value="empty-seat" />
+                        空置座位
+                    </label>
+                    <label class="marker-option">
+                        <input type="radio" name="person-select" value="delete-seat" />
+                        清空座位
+                    </label>
+                    <label class="marker-option">
+                        <input type="radio" name="person-select" value="swap-seat" />
+                        交换座位
+                    </label>
+                    <label class="marker-option">
+                        <input type="radio" name="person-select" value="auto-adjust" />
+                        自动调位
+                    </label>
+                </div>
+            </div>
+            <!-- 自动调位设置 -->
+            <div class="auto-adjust-settings" id="autoAdjustSettings" style="display: none;">
+                <div class="adjust-controls">
+                    <label for="shiftSteps">移动步数：</label>
+                    <input type="number" id="shiftSteps" min="1" max="20" value="1" />
+                    <label for="shiftDirection">方向：</label>
+                    <select id="shiftDirection">
+                        <option value="backward">向后移</option>
+                        <option value="forward">向前移</option>
+                    </select>
+                    <label for="columnDirection">换列：</label>
+                    <select id="columnDirection">
+                        <option value="right" selected>向右换列</option>
+                        <option value="left">向左换列</option>
+                    </select>
+                    <button type="button" id="executeAdjust" class="adjust-btn">执行调位</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 中间内容区 -->
+        <div class="middle-content">
+            <!-- 座位表区域 -->
+            <div class="seatlist">
+                <!-- 座位表宽度限制容器 -->
+                <div class="seat-table-wrapper">
+                    <div class="seat-table-container">
+                        <!-- 左侧区域：行号 -->
+                        <div class="left-side">
+                            <!-- 左侧行号 -->
+                            <div class="row-numbers left-numbers">
+                                <!-- js生成行号 -->
+                            </div>
+                            <!-- 左侧门标记（绝对定位，不影响布局） -->
+                            <div class="door-label back-door left-door-abs">后门</div>
+                            <div class="door-label front-door left-door-abs">前门</div>
+                        </div>
+
+                        <!-- 座位表主体 -->
+                        <div class="seat-main">
+                            <ul class="group-list">
+                                <!-- js生成座位列表 -->
+                            </ul>
+
+                            <!-- 下方标注区 -->
+                            <div class="bottom-labels">
+                                <!-- 组别标注 -->
+                                <div class="group-labels">
+                                    <!-- js生成组别标注 -->
+                                </div>
+                            </div>
+
+                            <!-- 讲台标注 -->
+                            <div class="podium-area">
+                                <div class="podium-label">讲台</div>
+                            </div>
+                        </div>
+
+                        <!-- 右侧区域：行号 -->
+                        <div class="right-side">
+                            <!-- 右侧行号 -->
+                            <div class="row-numbers right-numbers">
+                                <!-- js生成行号 -->
+                            </div>
+                            <!-- 右侧门标记（绝对定位，不影响布局） -->
+                            <div class="door-label back-door right-door-abs" style="display: none;">后门</div>
+                            <div class="door-label front-door right-door-abs" style="display: none;">前门</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部名单区 -->
+        <div class="bottom-content">
+            <div class="namelist">
+                <!-- js生成名单 -->
+            </div>
+        </div>
+
+        <!-- 右侧可折叠设置面板 -->
+        <button class="sidebar-toggle active" id="sidebarToggle">
+            <span>设置</span>
+        </button>
+        <div class="sidebar open" id="sidebar">
+            <!-- 左侧标签导航 -->
+            <div class="sidebar-tabs">
+                <div class="tab-item active" data-tab="basic">
+                    <span>基础</span>
+                </div>
+                <div class="tab-item" data-tab="operation">
+                    <span>操作</span>
+                </div>
+                <div class="tab-item" data-tab="export">
+                    <span>导出</span>
+                </div>
+                <div class="tab-item" data-tab="display">
+                    <span>显示</span>
+                </div>
+            </div>
+
+            <!-- 右侧内容区域 -->
+            <div class="sidebar-content">
+                <!-- 基础设置 -->
+                <div class="tab-content active" id="tab-basic">
+                    <div class="tab-header">
+                        <h3>基础设置</h3>
+                    </div>
+                    <div class="settings-group">
+                        <div class="settings-row">
+                            <label for="groupCount">大组数量：</label>
+                            <input type="number" id="groupCount" min="1" max="10" value="4" />
+                        </div>
+                        <div class="settings-row">
+                            <label for="lineCount">每大组小组数：</label>
+                            <input type="number" id="lineCount" min="1" max="5" value="2" />
+                        </div>
+                        <div class="settings-row">
+                            <label for="seatCount">每小组人数：</label>
+                            <input type="number" id="seatCount" min="1" max="20" value="8" />
+                        </div>
+                        <button type="button" id="applySettings">应用设定</button>
+                    </div>
+                </div>
+
+                <!-- 操作功能 -->
+                <div class="tab-content" id="tab-operation">
+                    <div class="tab-header">
+                        <h3>操作功能</h3>
+                    </div>
+                    <div class="settings-group">
+                        <h4>座位操作</h4>
+                        <button type="button" id="clearSeats" class="action-btn">清空座位</button>
+                        <button type="button" id="confirmClear" class="action-btn confirm-btn"
+                            style="display:none;">确认清空</button>
+                        <button type="button" id="randomAssign" class="action-btn">随机排位</button>
+                    </div>
+                    <div class="settings-group">
+                        <h4>文件操作</h4>
+                        <button type="button" id="saveWorkspace" class="save-btn">保存工作区</button>
+                        <input type="file" id="loadWorkspace" accept=".bysce" style="display:none;" />
+                        <button type="button" id="loadWorkspaceBtn" class="save-btn">加载工作区</button>
+                    </div>
+                </div>
+
+                <!-- 导出功能 -->
+                <div class="tab-content" id="tab-export">
+                    <div class="tab-header">
+                        <h3>导出设置</h3>
+                    </div>
+                    <div class="settings-group">
+                        <h4>导出功能</h4>
+                        <button type="button" id="exportImage" class="export-btn">导出图片</button>
+                        <button type="button" id="imageSettings" class="export-btn">图片设置</button>
+                    </div>
+                    <div class="settings-group" id="imageSettingsPanel" style="display: none;">
+                        <h4>图片生成设置</h4>
+                        <div class="settings-row">
+                            <label>
+                                <input type="checkbox" id="enableImageLabels" checked />
+                                启用状态标签
+                            </label>
+                        </div>
+                        <div id="attributeSettingsContainer">
+                            <!-- 动态生成属性设置 -->
+                        </div>
+                        <div class="settings-row">
+                            <label>
+                                <input type="checkbox" id="enableCustomTitle" />
+                                自定义主标题
+                            </label>
+                        </div>
+                        <div class="settings-row">
+                            <label>标题文字：
+                                <input type="text" id="customTitleText" value="班座位表" placeholder="主标题文字" />
+                            </label>
+                        </div>
+                        <div class="settings-row">
+                            <label>
+                                <input type="checkbox" id="enableLegendDisplay" />
+                                显示标签图例
+                            </label>
+                        </div>
+                        <div class="settings-row">
+                            <label>
+                                <input type="checkbox" id="enableWeekDisplay" />
+                                显示启用周
+                            </label>
+                        </div>
+                        <div class="settings-row">
+                            <label>周数：
+                                <input type="number" id="weekNumber" min="1" max="52" value="1" />
+                            </label>
+                        </div>
+                        <div class="settings-row">
+                            <button type="button" id="resetImageSettings" class="action-btn">重置设置</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 显示设置 -->
+                <div class="tab-content" id="tab-display">
+                    <div class="tab-header">
+                        <h3>显示设置</h3>
+                    </div>
+                    <div class="settings-group">
+                        <h4>图例设置</h4>
+                        <div class="settings-row">
+                            <label>
+                                <input type="checkbox" id="enableGlobalLegend" checked />
+                                启用图例
+                            </label>
+                        </div>
+                        <div class="settings-row">
+                            <label>图例模式：</label>
+                            <select id="legendMode">
+                                <option value="color" selected>彩色模式</option>
+                                <option value="print">打印模式</option>
+                            </select>
+                        </div>
+                        <div class="legend-description">
+                            <small id="legendModeDescription">
+                                彩色模式：使用色块和边框颜色区分<br />
+                                适合电子显示和彩色打印
+                            </small>
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <h4>门标记设置</h4>
+                        <div class="settings-row">
+                            <label>门标记位置：</label>
+                            <select id="doorPosition">
+                                <option value="left" selected>左侧显示</option>
+                                <option value="right">右侧显示</option>
+                                <option value="none">不显示</option>
+                            </select>
+                        </div>
+                        <div class="door-description">
+                            <small id="doorPositionDescription">
+                                控制前门和后门标记的显示位置
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 通知系统容器 -->
+    <div id="notificationContainer" class="notification-container">
+        <!-- 动态生成通知 -->
+    </div>
+</body>
+
+</html>
