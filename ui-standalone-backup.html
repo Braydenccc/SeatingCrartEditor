@@ -79,7 +79,7 @@
         
         /* 底部名单区域 */
         .bottom-content {
-            height: 200px;
+            height: 300px;
             overflow: hidden;
         }
         
@@ -1342,17 +1342,512 @@
             background-color: #17a2b8;
         }
         
+        /* 智能排位工具栏样式 */
+        .smart-assignment-toolbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 50%, #e9ecef 100%);
+            border-top: 3px solid #002896;
+            box-shadow: 0 -6px 20px rgba(0, 40, 150, 0.2);
+            z-index: 1001;
+            max-height: 220px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .toolbar-content {
+            display: flex;
+            align-items: stretch;
+            padding: 16px 20px;
+            gap: 20px;
+            min-height: 140px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .toolbar-left {
+            flex: 1;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        
+        .toolbar-section {
+            flex: 1;
+            min-width: 140px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 8px;
+            padding: 12px;
+            border: 1px solid rgba(0, 40, 150, 0.1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .toolbar-section h4 {
+            margin: 0 0 12px 0;
+            font-size: 13px;
+            font-weight: 700;
+            color: #002896;
+            border-bottom: 2px solid #002896;
+            padding-bottom: 6px;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+        
+        .area-controls,
+        .filter-controls,
+        .assignment-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        
+        .filter-controls {
+            gap: 8px;
+        }
+        
+        .filter-controls select {
+            padding: 4px 6px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 11px;
+            background-color: white;
+            cursor: pointer;
+        }
+        
+        .filter-values {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            max-height: 60px;
+            overflow-y: auto;
+        }
+        
+        .filter-value-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 6px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 12px;
+            font-size: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .filter-value-item:hover {
+            background-color: #e9ecef;
+        }
+        
+        .filter-value-item.selected {
+            background-color: #007bff;
+            color: white;
+            border-color: #0056b3;
+        }
+        
+        .filter-value-item input[type="checkbox"] {
+            width: 12px;
+            height: 12px;
+            margin: 0;
+            cursor: pointer;
+        }
+        
+        .tool-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tool-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .tool-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tool-btn.primary {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+        }
+        
+        .tool-btn.primary:hover {
+            background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+        }
+        
+        .tool-btn.secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #545b62 100%);
+            color: white;
+        }
+        
+        .tool-btn.secondary:hover {
+            background: linear-gradient(135deg, #545b62 0%, #495057 100%);
+            box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+        }
+        
+        .tool-btn:not(.primary):not(.secondary) {
+            background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+            color: white;
+        }
+        
+        .tool-btn:not(.primary):not(.secondary):hover {
+            background: linear-gradient(135deg, #218838 0%, #1e7e34 100%);
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+        }
+        
+        .toolbar-right {
+            display: flex;
+            align-items: flex-start;
+            padding-top: 4px;
+        }
+        
+        .close-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .close-btn:hover {
+            background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 4px 16px rgba(220, 53, 69, 0.4);
+        }
+        
+        .close-btn:active {
+            transform: scale(1.05) rotate(90deg);
+        }
+        
+        /* 选区管理面板样式 */
+        .selected-areas-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .areas-header {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .areas-header .tool-btn {
+            flex: 1;
+            min-width: 80px;
+            font-size: 10px;
+            padding: 4px 8px;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+        
+        .areas-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            max-height: 100px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #ccc transparent;
+        }
+        
+        .areas-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .areas-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .areas-list::-webkit-scrollbar-thumb {
+            background-color: #ccc;
+            border-radius: 2px;
+        }
+        
+        .area-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            border: 1px solid;
+            background-color: rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .area-item:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .area-item.active {
+            background-color: rgba(255, 255, 255, 1);
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+        }
+        
+        .area-item.editing {
+            background-color: rgba(255, 255, 255, 1);
+            box-shadow: 0 0 12px rgba(0, 123, 255, 0.3);
+            border-width: 2px;
+            transform: translateY(-1px);
+        }
+        
+        .area-item.editing::before {
+            content: '✏️';
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            font-size: 10px;
+        }
+        
+        .area-item-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+        
+        .area-item-title {
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .area-item-details {
+            opacity: 0.8;
+            font-size: 9px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .area-item-actions {
+            display: flex;
+            gap: 2px;
+            align-items: center;
+        }
+        
+        .area-item-action {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 2px 4px;
+            border-radius: 2px;
+            transition: all 0.2s;
+            opacity: 0.7;
+        }
+        
+        .area-item-action:hover {
+            opacity: 1;
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+        
+        .area-item-change {
+            color: #007bff;
+        }
+        
+        .area-item-remove {
+            color: #dc3545;
+        }
+        
+        .area-attribute-selector {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .area-attribute-selector.show {
+            display: block;
+        }
+        
+        .area-attribute-option {
+            padding: 4px 8px;
+            font-size: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.2s;
+        }
+        
+        .area-attribute-option:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .area-attribute-option:last-child {
+            border-bottom: none;
+        }
+        
+        /* 容量警告样式 */
+        .capacity-warning {
+            margin-top: 8px;
+            padding: 6px 8px;
+            background-color: rgba(255, 193, 7, 0.1);
+            border: 1px solid #ffc107;
+            border-radius: 4px;
+            font-size: 10px;
+            color: #856404;
+            border-left: 3px solid #ffc107;
+        }
+        
+        .capacity-warning.error {
+            background-color: rgba(220, 53, 69, 0.1);
+            border-color: #dc3545;
+            border-left-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .capacity-warning .warning-icon {
+            display: inline-block;
+            margin-right: 4px;
+            font-weight: bold;
+        }
+        
+        /* 区域选择覆盖层样式 */
+        .area-selection-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 50;
+            pointer-events: none;
+        }
+        
+        .area-selection-overlay.active {
+            pointer-events: all;
+            cursor: crosshair;
+        }
+        
+        .selection-box {
+            position: absolute;
+            border: 2px dashed #007bff;
+            background-color: rgba(0, 123, 255, 0.1);
+            pointer-events: none;
+            display: none;
+        }
+        
+        .area-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        /* 区域高亮样式 */
+        .seat.area-selected {
+            background-color: rgba(0, 123, 255, 0.2) !important;
+            border-color: #007bff !important;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.4) !important;
+        }
+        
+        .seat.area-selected:hover {
+            background-color: rgba(0, 123, 255, 0.3) !important;
+        }
+        
+        /* 正在选择的座位样式 */
+        .seat.area-selecting {
+            background-color: rgba(40, 167, 69, 0.3) !important;
+            border-color: #28a745 !important;
+            box-shadow: 0 0 6px rgba(40, 167, 69, 0.5) !important;
+            transform: scale(1.02);
+            transition: all 0.1s ease;
+        }
+        
+        .seat.area-selecting:hover {
+            background-color: rgba(40, 167, 69, 0.4) !important;
+        }
+        
+        /* 正在移除的座位样式 */
+        .seat.area-removing {
+            background-color: rgba(220, 53, 69, 0.3) !important;
+            border-color: #dc3545 !important;
+            box-shadow: 0 0 6px rgba(220, 53, 69, 0.5) !important;
+            transform: scale(1.02);
+            transition: all 0.1s ease;
+            position: relative;
+        }
+        
+        .seat.area-removing:hover {
+            background-color: rgba(220, 53, 69, 0.4) !important;
+        }
+        
+        .seat.area-removing::after {
+            content: '×';
+            position: absolute;
+            top: 2px;
+            right: 4px;
+            color: #dc3545;
+            font-weight: bold;
+            font-size: 12px;
+            line-height: 1;
+        }
+        
+        /* 区域标签 */
+        .area-label {
+            position: absolute;
+            background-color: #007bff;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 9px;
+            font-weight: bold;
+            pointer-events: none;
+            z-index: 60;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
         /* 响应式设计 */
         @media (max-width: 1200px) {
             .middle-content {
                 grid-template-columns: 1fr;
             }
-            
+        
             .sidebar {
                 width: 300px;
                 right: -300px;
             }
-            
+        
             .sidebar-toggle.active {
                 right: 300px;
             }
@@ -1370,7 +1865,38 @@
             }
         
             .bottom-content {
-                height: 150px;
+                height: 220px;
+            }
+        
+            .smart-assignment-toolbar {
+                max-height: 180px;
+            }
+        
+            .toolbar-content {
+                padding: 12px;
+                min-height: 120px;
+                gap: 12px;
+            }
+        
+            .toolbar-left {
+                gap: 8px;
+            }
+        
+            .toolbar-section {
+                min-width: 100px;
+                padding: 8px;
+            }
+        
+            .toolbar-section h4 {
+                font-size: 11px;
+                margin-bottom: 8px;
+            }
+        
+            .tool-btn {
+                padding: 6px 12px;
+                font-size: 10px;
+                text-transform: none;
+                letter-spacing: 0;
             }
         
             .seat {
@@ -1397,19 +1923,19 @@
                 width: 280px;
                 right: -280px;
             }
-            
+        
             .sidebar-toggle.active {
                 right: 280px;
             }
-            
+        
             .sidebar-tabs {
                 width: 50px;
             }
-            
+        
             .tab-item {
                 height: 40px;
             }
-            
+        
             .tab-item span {
                 font-size: 9px;
             }
@@ -1448,7 +1974,39 @@
             }
         
             .bottom-content {
-                height: 120px;
+                height: 180px;
+            }
+        
+            .smart-assignment-toolbar {
+                max-height: 160px;
+            }
+        
+            .toolbar-content {
+                padding: 8px;
+                min-height: 100px;
+                gap: 8px;
+                flex-direction: column;
+            }
+        
+            .toolbar-left {
+                gap: 8px;
+                flex-direction: column;
+            }
+        
+            .toolbar-section {
+                min-width: auto;
+                padding: 6px;
+            }
+        
+            .toolbar-section h4 {
+                font-size: 10px;
+                margin-bottom: 6px;
+            }
+        
+            .close-btn {
+                width: 28px;
+                height: 28px;
+                font-size: 14px;
             }
         
             .sidebar-toggle {
@@ -1477,11 +2035,11 @@
         function initSeatList() {
             seat_list = []
             for (let i = 0; i < seatConfig.groupCount; i++) {
-                seat_list.push([]);//大组
+            seat_list.push([]);//大组
                 for (let j = 0; j < seatConfig.lineCount; j++) {
-                    seat_list[i].push([]);//小组
+                seat_list[i].push([]);//小组
                     for (let k = 0; k < seatConfig.seatCount; k++) {
-                        seat_list[i][j].push(0);//座位状态
+                    seat_list[i][j].push(0);//座位状态
                     }
                 }
             }
@@ -1673,6 +2231,25 @@
                         enabled: false,
                         weekNumber: 1
                     }
+                },
+                // 智能排位系统状态
+                smartAssignment: {
+                    isActive: false,
+                    editingAreaId: null, // 当前正在编辑的选区ID
+                    selectedAreas: [], // 存储选中的区域 [{id, name, seats: [{g, l, s}], filter: {attribute, values}, color, isEditing}]
+                    filterAttribute: '', // 当前筛选属性
+                    filterValues: new Set(), // 当前筛选值
+                    attributeColors: {}, // 属性颜色映射 {attributeName: colorIndex}
+                    colorPalette: [
+                        { bg: 'rgba(0, 123, 255, 0.2)', border: '#007bff', name: '蓝色' },
+                        { bg: 'rgba(40, 167, 69, 0.2)', border: '#28a745', name: '绿色' },
+                        { bg: 'rgba(255, 193, 7, 0.2)', border: '#ffc107', name: '黄色' },
+                        { bg: 'rgba(220, 53, 69, 0.2)', border: '#dc3545', name: '红色' },
+                        { bg: 'rgba(108, 117, 125, 0.2)', border: '#6c757d', name: '灰色' },
+                        { bg: 'rgba(111, 66, 193, 0.2)', border: '#6f42c1', name: '紫色' },
+                        { bg: 'rgba(253, 126, 20, 0.2)', border: '#fd7e14', name: '橙色' },
+                        { bg: 'rgba(32, 201, 151, 0.2)', border: '#20c997', name: '青色' }
+                    ]
                 }
             }
         
@@ -1689,15 +2266,15 @@
                 // 渲染组别标注
                 renderGroupLabels();
         
-                for (let i = 0; i < seat_list.length; i++) {
+        for (let i = 0; i < seat_list.length; i++) {
                     const groupItem = document.createElement('li');
                     groupItem.className = 'group';
         
-                    for (let j = 0; j < seat_list[i].length; j++) {
+            for (let j = 0; j < seat_list[i].length; j++) {
                         const line = document.createElement('div');
                         line.className = 'line';
         
-                        for (let k = 0; k < seat_list[i][j].length; k++) {
+                for (let k = 0; k < seat_list[i][j].length; k++) {
                             const seatDiv = document.createElement('div');
                             const seatId = seat_list[i][j][k];
         
@@ -1870,11 +2447,11 @@
                 });
             }
         
-            // 随机排位功能
-            const randomAssignBtn = document.getElementById('randomAssign');
-            if (randomAssignBtn) {
-                randomAssignBtn.addEventListener('click', function () {
-                    randomAssignSeats();
+            // 智能排位功能
+            const smartAssignBtn = document.getElementById('smartAssign');
+            if (smartAssignBtn) {
+                smartAssignBtn.addEventListener('click', function () {
+                    showSmartAssignmentToolbar();
                 });
             }
         
@@ -2036,14 +2613,14 @@
                 const tabItems = document.querySelectorAll('.tab-item');
                 const tabContents = document.querySelectorAll('.tab-content');
         
-                tabItems.forEach(function(tabItem) {
-                    tabItem.addEventListener('click', function() {
+                tabItems.forEach(function (tabItem) {
+                    tabItem.addEventListener('click', function () {
                         const targetTab = this.dataset.tab;
-                        
+        
                         // 移除所有active类
                         tabItems.forEach(item => item.classList.remove('active'));
                         tabContents.forEach(content => content.classList.remove('active'));
-                        
+        
                         // 添加active类到当前tab
                         this.classList.add('active');
                         const targetContent = document.getElementById('tab-' + targetTab);
@@ -2236,6 +2813,7 @@
         
                 const shiftSteps = parseInt(document.getElementById('shiftSteps').value) || 1;
                 const shiftDirection = document.getElementById('shiftDirection').value;
+                const columnDirection = document.getElementById('columnDirection').value;
         
                 if (shiftSteps <= 0) {
                     notify.error('移动步数必须大于0', { title: '参数错误', duration: 3000 });
@@ -2267,7 +2845,7 @@
                 // 计算新位置
                 const newAssignments = [];
                 seatPositions.forEach(seat => {
-                    const newPos = calculateNewPosition(seat.g, seat.l, seat.s, shiftSteps, shiftDirection);
+                    const newPos = calculateNewPosition(seat.g, seat.l, seat.s, shiftSteps, shiftDirection, columnDirection);
                     newAssignments.push({
                         oldPos: { g: seat.g, l: seat.l, s: seat.s },
                         newPos: newPos,
@@ -2293,31 +2871,82 @@
                 refreshNameListHighlights();
         
                 const directionText = shiftDirection === 'backward' ? '后移' : '前移';
-                notify.success(`成功调位 ${seatPositions.length} 个座位，每人${directionText} ${shiftSteps} 位`, {
+                const columnText = columnDirection === 'right' ? '向右换列' : '向左换列';
+                notify.success(`成功调位 ${seatPositions.length} 个座位，每人${directionText} ${shiftSteps} 位，${columnText}`, {
                     title: '调位完成',
                     duration: 4000
                 });
             }
         
-            // 计算新座位位置（支持向前/向后移动，跨组循环）
-            function calculateNewPosition(g, l, s, shiftSteps, direction = 'backward') {
-                // 将三维坐标转换为一维索引
-                const currentIndex = getSeatIndex(g, l, s);
+            // 计算新座位位置（支持向前/向后移动，跨组循环，支持列方向选择）
+            function calculateNewPosition(g, l, s, shiftSteps, direction = 'backward', columnDirection = 'right') {
+                let newG = g, newL = l, newS = s;
         
-                // 计算新的一维索引
-                const totalSeats = getTotalSeats();
-                let newIndex;
-        
-                if (direction === 'backward') {
-                    // 向后移动（索引减小）
-                    newIndex = (currentIndex - shiftSteps + totalSeats) % totalSeats;
-                } else {
-                    // 向前移动（索引增大）
-                    newIndex = (currentIndex + shiftSteps) % totalSeats;
+                for (let step = 0; step < shiftSteps; step++) {
+                    if (direction === 'backward') {
+                        // 向后移动（座位号减小）
+                        newS--;
+                        if (newS < 0) {
+                            // 换到上一列
+                            if (columnDirection === 'right') {
+                                // 向右换列：移动到右边一列的最后一个座位
+                                newL++;
+                                if (newL >= seat_list[newG].length) {
+                                    // 换到下一组的第一列
+                                    newG++;
+                                    if (newG >= seat_list.length) {
+                                        newG = 0; // 回到第一组
+                                    }
+                                    newL = 0;
+                                }
+                            } else {
+                                // 向左换列：移动到左边一列的最后一个座位
+                                newL--;
+                                if (newL < 0) {
+                                    // 换到上一组的最后一列
+                                    newG--;
+                                    if (newG < 0) {
+                                        newG = seat_list.length - 1; // 回到最后一组
+                                    }
+                                    newL = seat_list[newG].length - 1;
+                                }
+                            }
+                            newS = seat_list[newG][newL].length - 1; // 移动到该列的最后一个座位
+                        }
+                    } else {
+                        // 向前移动（座位号增大）
+                        newS++;
+                        if (newS >= seat_list[newG][newL].length) {
+                            // 换到下一列
+                            if (columnDirection === 'right') {
+                                // 向右换列：移动到右边一列的第一个座位
+                                newL++;
+                                if (newL >= seat_list[newG].length) {
+                                    // 换到下一组的第一列
+                                    newG++;
+                                    if (newG >= seat_list.length) {
+                                        newG = 0; // 回到第一组
+                                    }
+                                    newL = 0;
+                                }
+                            } else {
+                                // 向左换列：移动到左边一列的第一个座位
+                                newL--;
+                                if (newL < 0) {
+                                    // 换到上一组的最后一列
+                                    newG--;
+                                    if (newG < 0) {
+                                        newG = seat_list.length - 1; // 回到最后一组
+                                    }
+                                    newL = seat_list[newG].length - 1;
+                                }
+                            }
+                            newS = 0; // 移动到该列的第一个座位
+                        }
+                    }
                 }
         
-                // 将一维索引转换回三维坐标
-                return getPositionFromIndex(newIndex);
+                return { g: newG, l: newL, s: newS };
             }
         
             // 获取座位的一维索引
@@ -3023,7 +3652,12 @@
                         legendEnabled: state.legendEnabled,
                         legendMode: state.legendMode,
                         doorPosition: state.doorPosition,
-                        imageSettings: state.imageSettings
+                        imageSettings: state.imageSettings,
+                        smartAssignment: {
+                            selectedAreas: state.smartAssignment.selectedAreas,
+                            attributeColors: state.smartAssignment.attributeColors,
+                            editingAreaId: state.smartAssignment.editingAreaId
+                        }
                     }
                 };
         
@@ -3104,6 +3738,16 @@
                             }
                             if (!state.imageSettings.weekDisplay) {
                                 state.imageSettings.weekDisplay = { enabled: false, weekNumber: 1 };
+                            }
+        
+                            // 恢复智能排位选区（如果存在）
+                            if (workspaceData.state.smartAssignment) {
+                                state.smartAssignment.selectedAreas = workspaceData.state.smartAssignment.selectedAreas || [];
+                                state.smartAssignment.attributeColors = workspaceData.state.smartAssignment.attributeColors || {};
+                                state.smartAssignment.editingAreaId = workspaceData.state.smartAssignment.editingAreaId || null;
+        
+                                // 重新渲染选区高亮和标签
+                                restoreSmartAssignmentAreas();
                             }
         
                             // 更新图例复选框状态
@@ -3697,6 +4341,1260 @@
                     currentX += labelWidth + gap;
                 }
             }
+        
+            // ================================
+            // 智能排位系统功能
+            // ================================
+        
+            // 显示智能排位工具栏
+            function showSmartAssignmentToolbar() {
+                if (state.order.length === 0) {
+                    notify.warning('请先导入名单数据', { title: '智能排位', duration: 3000 });
+                    return;
+                }
+        
+                const toolbar = document.getElementById('smartToolbar');
+                if (toolbar) {
+                    toolbar.style.display = 'block';
+                    state.smartAssignment.isActive = true;
+                    initializeSmartAssignmentControls();
+                    notify.info('智能排位工具栏已开启，请选择区域并设置筛选条件', {
+                        title: '智能排位',
+                        duration: 4000
+                    });
+                }
+            }
+        
+            // 关闭智能排位工具栏
+            function hideSmartAssignmentToolbar() {
+                const toolbar = document.getElementById('smartToolbar');
+                const overlay = document.getElementById('areaOverlay');
+        
+                if (toolbar) {
+                    toolbar.style.display = 'none';
+                }
+                if (overlay) {
+                    overlay.style.display = 'none';
+                    overlay.classList.remove('active');
+                }
+        
+                // 重置状态
+                state.smartAssignment.isActive = false;
+                state.smartAssignment.editingAreaId = null;
+                state.smartAssignment.selectedAreas = [];
+                state.smartAssignment.filterAttribute = '';
+                state.smartAssignment.filterValues.clear();
+        
+                // 清除区域高亮
+                clearAreaHighlights();
+        
+                notify.info('智能排位工具栏已关闭', { title: '智能排位' });
+            }
+        
+            // 初始化智能排位控件
+            function initializeSmartAssignmentControls() {
+                // 初始化筛选属性下拉框
+                initializeFilterAttributes();
+        
+                // 绑定事件监听器
+                bindSmartAssignmentEvents();
+        
+                // 渲染选区列表
+                renderAreasList();
+            }
+        
+            // 初始化筛选属性选项
+            function initializeFilterAttributes() {
+                const filterSelect = document.getElementById('filterAttribute');
+                if (!filterSelect || state.headers.length < 3) return;
+        
+                filterSelect.innerHTML = '<option value="">选择筛选属性</option>';
+        
+                // 添加可用的属性选项
+                for (let i = 2; i < state.headers.length; i++) {
+                    const attributeName = state.headers[i];
+                    if (attributeName && attributeName.trim()) {
+                        const option = document.createElement('option');
+                        option.value = attributeName;
+                        option.textContent = attributeName;
+        
+                        // 默认选择性别相关属性
+                        if (attributeName.includes('性别') || attributeName.includes('性')) {
+                            option.selected = true;
+                            state.smartAssignment.filterAttribute = attributeName;
+                        }
+        
+                        filterSelect.appendChild(option);
+                    }
+                }
+        
+                // 如果有默认选择，初始化筛选值
+                if (state.smartAssignment.filterAttribute) {
+                    updateFilterValues();
+                }
+            }
+        
+            // 更新筛选值选项
+            function updateFilterValues() {
+                const filterValuesContainer = document.getElementById('filterValues');
+                if (!filterValuesContainer || !state.smartAssignment.filterAttribute) return;
+        
+                filterValuesContainer.innerHTML = '';
+        
+                // 收集该属性的所有唯一值
+                const uniqueValues = new Set();
+                state.order.forEach(id => {
+                    const person = state.peopleById[id];
+                    if (person && person[state.smartAssignment.filterAttribute] != null) {
+                        const value = String(person[state.smartAssignment.filterAttribute]).trim();
+                        if (value) {
+                            uniqueValues.add(value);
+                        }
+                    }
+                });
+        
+                // 创建筛选值选项
+                uniqueValues.forEach(value => {
+                    const item = document.createElement('div');
+                    item.className = 'filter-value-item';
+        
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.value = value;
+                    checkbox.id = `filter-${value}`;
+        
+                    const label = document.createElement('label');
+                    label.textContent = value;
+                    label.setAttribute('for', checkbox.id);
+        
+                    item.appendChild(checkbox);
+                    item.appendChild(label);
+        
+                    // 绑定点击事件
+                    item.addEventListener('click', function (e) {
+                        if (e.target !== checkbox) {
+                            checkbox.checked = !checkbox.checked;
+                        }
+        
+                        if (checkbox.checked) {
+                            state.smartAssignment.filterValues.add(value);
+                            item.classList.add('selected');
+                        } else {
+                            state.smartAssignment.filterValues.delete(value);
+                            item.classList.remove('selected');
+                        }
+        
+                        // 更新容量警告
+                        updateCapacityWarning();
+                    });
+        
+                    filterValuesContainer.appendChild(item);
+                });
+            }
+        
+            // 绑定智能排位事件监听器
+            function bindSmartAssignmentEvents() {
+                // 关闭按钮
+                const closeBtn = document.getElementById('closeSmartToolbarBtn');
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', hideSmartAssignmentToolbar);
+                }
+        
+                // 新增选区按钮
+                const addAreaBtn = document.getElementById('addAreaBtn');
+                if (addAreaBtn) {
+                    addAreaBtn.addEventListener('click', createNewArea);
+                }
+        
+                // 清空区域按钮
+                const clearAreasBtn = document.getElementById('clearAreasBtn');
+                if (clearAreasBtn) {
+                    clearAreasBtn.addEventListener('click', clearAllAreas);
+                }
+        
+                // 筛选属性选择
+                const filterSelect = document.getElementById('filterAttribute');
+                if (filterSelect) {
+                    filterSelect.addEventListener('change', function () {
+                        state.smartAssignment.filterAttribute = this.value;
+                        state.smartAssignment.filterValues.clear();
+                        updateFilterValues();
+                    });
+                }
+        
+                // 执行智能排位按钮
+                const executeBtn = document.getElementById('executeSmartAssignBtn');
+                if (executeBtn) {
+                    executeBtn.addEventListener('click', executeSmartAssignment);
+                }
+            }
+        
+            // 创建新选区
+            function createNewArea() {
+                if (state.headers.length < 3) {
+                    notify.warning('请先导入包含属性列的名单数据', { title: '创建选区', duration: 3000 });
+                    return;
+                }
+        
+                // 检查是否有筛选条件
+                if (!state.smartAssignment.filterAttribute || state.smartAssignment.filterValues.size === 0) {
+                    notify.warning('请先选择筛选属性和筛选值', { title: '创建选区', duration: 3000 });
+                    return;
+                }
+        
+                // 获取或分配颜色
+                const attribute = state.smartAssignment.filterAttribute;
+                let colorIndex = state.smartAssignment.attributeColors[attribute];
+                if (colorIndex === undefined) {
+                    colorIndex = Object.keys(state.smartAssignment.attributeColors).length % state.smartAssignment.colorPalette.length;
+                    state.smartAssignment.attributeColors[attribute] = colorIndex;
+                }
+                const color = state.smartAssignment.colorPalette[colorIndex];
+        
+                // 创建新选区
+                const newArea = {
+                    id: Date.now(),
+                    name: `${attribute}选区${state.smartAssignment.selectedAreas.length + 1}`,
+                    seats: [],
+                    filter: {
+                        attribute: state.smartAssignment.filterAttribute,
+                        values: Array.from(state.smartAssignment.filterValues)
+                    },
+                    color: color,
+                    colorIndex: colorIndex,
+                    isEditing: true
+                };
+        
+                // 添加到选区列表
+                state.smartAssignment.selectedAreas.push(newArea);
+                
+                // 设置为当前编辑选区
+                setEditingArea(newArea.id);
+        
+                // 启用选择模式
+                startAreaSelection(newArea.id);
+        
+                notify.success(`已创建新选区："${newArea.name}"，请在座位表上选择座位`, {
+                    title: '创建选区',
+                    duration: 3000
+                });
+            }
+        
+            // 设置编辑选区
+            function setEditingArea(areaId) {
+                // 清除所有选区的编辑状态
+                state.smartAssignment.selectedAreas.forEach(area => {
+                    area.isEditing = false;
+                });
+        
+                // 设置新的编辑选区
+                const area = state.smartAssignment.selectedAreas.find(a => a.id === areaId);
+                if (area) {
+                    area.isEditing = true;
+                    state.smartAssignment.editingAreaId = areaId;
+                    
+                    // 同步筛选控件
+                    state.smartAssignment.filterAttribute = area.filter.attribute;
+                    state.smartAssignment.filterValues = new Set(area.filter.values);
+                    
+                    const filterSelect = document.getElementById('filterAttribute');
+                    if (filterSelect) {
+                        filterSelect.value = area.filter.attribute;
+                    }
+                    updateFilterValues();
+                }
+        
+                // 更新选区列表显示
+                renderAreasList();
+            }
+        
+            // 开始区域选择（重构版本）
+            function startAreaSelection(areaId) {
+                const overlay = document.getElementById('areaOverlay');
+                const canvas = document.getElementById('areaCanvas');
+                const seatMain = document.querySelector('.seat-main');
+        
+                if (!overlay || !canvas || !seatMain) return;
+        
+                // 设置画布尺寸
+                const rect = seatMain.getBoundingClientRect();
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+                canvas.style.width = rect.width + 'px';
+                canvas.style.height = rect.height + 'px';
+        
+                // 显示覆盖层
+                overlay.style.display = 'block';
+                overlay.classList.add('active');
+        
+                // 绑定鼠标事件
+                bindAreaSelectionEvents(overlay, canvas, areaId);
+        
+                notify.info('左键拖动添加座位，右键拖动移除座位，点击空白处结束编辑', { 
+                    title: '编辑选区', 
+                    duration: 4000 
+                });
+            }
+        
+            // 绑定区域选择事件 - 重构版本，支持持续编辑
+            function bindAreaSelectionEvents(overlay, canvas, editingAreaId) {
+                let isSelecting = false;
+                let selectedSeats = new Set(); // 使用Set避免重复
+                let lastHoveredSeat = null;
+                let selectionMode = 'add'; // 'add' 或 'remove'
+        
+                // 禁用右键菜单
+                overlay.addEventListener('contextmenu', function (e) {
+                    e.preventDefault();
+                });
+        
+                // 点击空白处结束编辑
+                overlay.addEventListener('click', function(e) {
+                    if (!isSelecting && e.target === overlay) {
+                        endAreaEditing();
+                    }
+                });
+        
+                // 鼠标按下开始选择
+                overlay.addEventListener('mousedown', function (e) {
+                    if (!editingAreaId) return;
+        
+                    e.preventDefault();
+                    isSelecting = true;
+                    selectedSeats.clear();
+        
+                    // 确定选择模式
+                    if (e.button === 0) { // 左键
+                        selectionMode = 'add';
+                    } else if (e.button === 2) { // 右键
+                        selectionMode = 'remove';
+                    }
+        
+                    // 清除之前的选择高亮
+                    document.querySelectorAll('.seat.area-selecting, .seat.area-removing').forEach(seat => {
+                        seat.classList.remove('area-selecting', 'area-removing');
+                    });
+        
+                    // 检查起始位置的座位
+                    const seat = getSeatFromPoint(e.clientX, e.clientY);
+                    if (seat) {
+                        if (selectionMode === 'add') {
+                            addSeatToSelection(seat);
+                        } else {
+                            removeSeatFromSelection(seat);
+                        }
+                    }
+                });
+        
+                // 鼠标移动时选择经过的座位
+                overlay.addEventListener('mousemove', function (e) {
+                    if (!isSelecting || !editingAreaId) return;
+        
+                    const seat = getSeatFromPoint(e.clientX, e.clientY);
+                    if (seat && seat !== lastHoveredSeat) {
+                        if (selectionMode === 'add') {
+                            addSeatToSelection(seat);
+                        } else {
+                            removeSeatFromSelection(seat);
+                        }
+                        lastHoveredSeat = seat;
+                    }
+                });
+        
+                // 鼠标抬起完成选择
+                overlay.addEventListener('mouseup', function (e) {
+                    if (!isSelecting || !editingAreaId) return;
+        
+                    isSelecting = false;
+                    lastHoveredSeat = null;
+        
+                    // 完成区域选择（不退出编辑模式）
+                    if (selectionMode === 'add') {
+                        completeAreaModification(editingAreaId, Array.from(selectedSeats), 'add');
+                    } else {
+                        completeAreaModification(editingAreaId, Array.from(selectedSeats), 'remove');
+                    }
+                });
+        
+                // 获取指定坐标下的座位元素
+                function getSeatFromPoint(clientX, clientY) {
+                    // 临时隐藏覆盖层以获取下方元素
+                    overlay.style.pointerEvents = 'none';
+                    const element = document.elementFromPoint(clientX, clientY);
+                    overlay.style.pointerEvents = 'all';
+        
+                    // 查找最近的座位元素
+                    if (element && element.closest) {
+                        return element.closest('.seat');
+                    }
+                    return null;
+                }
+        
+                // 将座位添加到选择中
+                function addSeatToSelection(seat) {
+                    if (!seat || !seat.dataset.group) return;
+        
+                    const seatKey = `${seat.dataset.group}-${seat.dataset.line}-${seat.dataset.index}`;
+                    if (!selectedSeats.has(seatKey)) {
+                        selectedSeats.add(seatKey);
+                        seat.classList.add('area-selecting');
+                    }
+                }
+        
+                // 从选择中移除座位
+                function removeSeatFromSelection(seat) {
+                    if (!seat || !seat.dataset.group) return;
+        
+                    const seatKey = `${seat.dataset.group}-${seat.dataset.line}-${seat.dataset.index}`;
+                    selectedSeats.add(seatKey); // 添加到待移除列表
+                    seat.classList.add('area-removing'); // 使用不同的样式表示移除
+                }
+            }
+        
+            // 结束选区编辑
+            function endAreaEditing() {
+                const overlay = document.getElementById('areaOverlay');
+                if (overlay) {
+                    overlay.style.display = 'none';
+                    overlay.classList.remove('active');
+                }
+        
+                // 清除所有临时选择样式
+                document.querySelectorAll('.seat.area-selecting, .seat.area-removing').forEach(seat => {
+                    seat.classList.remove('area-selecting', 'area-removing');
+                });
+        
+                // 清除编辑状态
+                state.smartAssignment.selectedAreas.forEach(area => {
+                    area.isEditing = false;
+                });
+                state.smartAssignment.editingAreaId = null;
+        
+                // 更新显示
+                renderAreasList();
+        
+                notify.info('已结束选区编辑', { title: '编辑完成', duration: 2000 });
+            }
+        
+            // 完成选区修改
+            function completeAreaModification(areaId, selectedSeatKeys, mode) {
+                if (selectedSeatKeys.length === 0) {
+                    // 清除临时样式
+                    document.querySelectorAll('.seat.area-selecting, .seat.area-removing').forEach(seat => {
+                        seat.classList.remove('area-selecting', 'area-removing');
+                    });
+                    return;
+                }
+        
+                const area = state.smartAssignment.selectedAreas.find(a => a.id === areaId);
+                if (!area) return;
+        
+                let modifiedCount = 0;
+        
+                if (mode === 'add') {
+                    // 添加座位到选区
+                    selectedSeatKeys.forEach(seatKey => {
+                        const [g, l, s] = seatKey.split('-').map(Number);
+                        
+                        // 检查是否已存在
+                        const exists = area.seats.some(seat => 
+                            seat.g === g && seat.l === l && seat.s === s
+                        );
+                        
+                        if (!exists) {
+                            area.seats.push({ g, l, s });
+                            modifiedCount++;
+                            
+                            // 应用选区颜色
+                            const seat = document.querySelector(
+                                `.seat[data-group="${g}"][data-line="${l}"][data-index="${s}"]`
+                            );
+                            if (seat) {
+                                seat.classList.remove('area-selecting');
+                                seat.classList.add('area-selected');
+                                seat.style.backgroundColor = area.color.bg;
+                                seat.style.borderColor = area.color.border;
+                                seat.style.boxShadow = `0 0 8px ${area.color.border}40`;
+                            }
+                        }
+                    });
+        
+                    if (modifiedCount > 0) {
+                        notify.success(`已向选区添加 ${modifiedCount} 个座位`, {
+                            title: '添加座位',
+                            duration: 2000
+                        });
+                    }
+                } else if (mode === 'remove') {
+                    // 从选区移除座位
+                    selectedSeatKeys.forEach(seatKey => {
+                        const [g, l, s] = seatKey.split('-').map(Number);
+                        
+                        const seatIndex = area.seats.findIndex(seat => 
+                            seat.g === g && seat.l === l && seat.s === s
+                        );
+                        
+                        if (seatIndex !== -1) {
+                            area.seats.splice(seatIndex, 1);
+                            modifiedCount++;
+                            
+                            // 移除样式
+                            const seat = document.querySelector(
+                                `.seat[data-group="${g}"][data-line="${l}"][data-index="${s}"]`
+                            );
+                            if (seat) {
+                                seat.classList.remove('area-removing', 'area-selected');
+                                seat.style.backgroundColor = '';
+                                seat.style.borderColor = '';
+                                seat.style.boxShadow = '';
+                            }
+                        }
+                    });
+        
+                    if (modifiedCount > 0) {
+                        notify.success(`已从选区移除 ${modifiedCount} 个座位`, {
+                            title: '移除座位',
+                            duration: 2000
+                        });
+                    }
+                }
+        
+                // 清除临时样式
+                document.querySelectorAll('.seat.area-selecting, .seat.area-removing').forEach(seat => {
+                    seat.classList.remove('area-selecting', 'area-removing');
+                });
+        
+                // 如果选区为空，询问是否删除
+                if (area.seats.length === 0) {
+                    setTimeout(() => {
+                        if (confirm(`选区"${area.name}"已无座位，是否删除该选区？`)) {
+                            removeArea(areaId);
+                        }
+                    }, 500);
+                }
+        
+                // 更新显示
+                updateCapacityWarning();
+                renderAreasList();
+            }
+        
+            // 完成新的区域选择（保留用于兼容）
+            function completeNewAreaSelection(selectedSeatKeys) {
+                if (selectedSeatKeys.length === 0) {
+                    notify.warning('未选择任何座位', { title: '区域选择', duration: 2000 });
+                    return;
+                }
+        
+                // 转换座位键为坐标数组
+                const selectedSeats = [];
+                const firstSeat = document.querySelector('.seat.area-selecting');
+                let labelX = 0, labelY = 0;
+        
+                selectedSeatKeys.forEach(seatKey => {
+                    const [g, l, s] = seatKey.split('-').map(Number);
+                    selectedSeats.push({ g, l, s });
+        
+                    // 获取第一个座位的位置用于标签定位
+                    if (selectedSeats.length === 1) {
+                        const seat = document.querySelector(`.seat[data-group="${g}"][data-line="${l}"][data-index="${s}"]`);
+                        if (seat) {
+                            const rect = seat.getBoundingClientRect();
+                            const seatMain = document.querySelector('.seat-main');
+                            const seatMainRect = seatMain.getBoundingClientRect();
+                            labelX = rect.left - seatMainRect.left;
+                            labelY = rect.top - seatMainRect.top;
+                        }
+                    }
+                });
+        
+                // 获取或分配颜色
+                const attribute = state.smartAssignment.filterAttribute;
+                let colorIndex = state.smartAssignment.attributeColors[attribute];
+                if (colorIndex === undefined) {
+                    colorIndex = Object.keys(state.smartAssignment.attributeColors).length % state.smartAssignment.colorPalette.length;
+                    state.smartAssignment.attributeColors[attribute] = colorIndex;
+                }
+                const color = state.smartAssignment.colorPalette[colorIndex];
+        
+                // 将临时选择样式改为确认样式，使用属性对应的颜色
+                document.querySelectorAll('.seat.area-selecting').forEach(seat => {
+                    seat.classList.remove('area-selecting');
+                    seat.classList.add('area-selected');
+                    // 应用颜色
+                    seat.style.backgroundColor = color.bg;
+                    seat.style.borderColor = color.border;
+                    seat.style.boxShadow = `0 0 8px ${color.border}40`;
+                });
+        
+                // 创建新的区域
+                const area = {
+                    id: Date.now(),
+                    seats: selectedSeats,
+                    filter: {
+                        attribute: state.smartAssignment.filterAttribute,
+                        values: Array.from(state.smartAssignment.filterValues)
+                    },
+                    color: color,
+                    colorIndex: colorIndex
+                };
+        
+                state.smartAssignment.selectedAreas.push(area);
+        
+                // 添加区域标签
+                addAreaLabel(area, labelX, labelY);
+        
+                notify.success(`已选择区域：${selectedSeats.length}个座位`, {
+                    title: '区域选择',
+                    duration: 2000
+                });
+        
+                // 退出选择模式
+                state.smartAssignment.isSelecting = false;
+                const overlay = document.getElementById('areaOverlay');
+                if (overlay) {
+                    overlay.classList.remove('active');
+                }
+        
+                // 更新容量警告
+                updateCapacityWarning();
+        
+                // 更新选区列表
+                renderAreasList();
+            }
+        
+            // 完成移除区域选择
+            function completeRemoveAreaSelection(selectedSeatKeys) {
+                if (selectedSeatKeys.length === 0) {
+                    // 清除移除样式
+                    document.querySelectorAll('.seat.area-removing').forEach(seat => {
+                        seat.classList.remove('area-removing');
+                    });
+                    return;
+                }
+        
+                // 从现有选区中移除座位
+                let removedCount = 0;
+                selectedSeatKeys.forEach(seatKey => {
+                    const [g, l, s] = seatKey.split('-').map(Number);
+        
+                    // 在所有选区中查找并移除这个座位
+                    state.smartAssignment.selectedAreas.forEach(area => {
+                        const seatIndex = area.seats.findIndex(seat =>
+                            seat.g === g && seat.l === l && seat.s === s
+                        );
+                        if (seatIndex !== -1) {
+                            area.seats.splice(seatIndex, 1);
+                            removedCount++;
+        
+                            // 移除座位的高亮样式
+                            const seat = document.querySelector(
+                                `.seat[data-group="${g}"][data-line="${l}"][data-index="${s}"]`
+                            );
+                            if (seat) {
+                                seat.classList.remove('area-selected', 'area-removing');
+                                seat.style.backgroundColor = '';
+                                seat.style.borderColor = '';
+                                seat.style.boxShadow = '';
+                            }
+                        }
+                    });
+                });
+        
+                // 移除空的选区
+                const emptyAreas = [];
+                state.smartAssignment.selectedAreas.forEach((area, index) => {
+                    if (area.seats.length === 0) {
+                        emptyAreas.push(index);
+        
+                        // 移除区域标签
+                        const label = document.querySelector(`.area-label[data-area-id="${area.id}"]`);
+                        if (label) {
+                            label.remove();
+                        }
+                    }
+                });
+        
+                // 从后往前删除空选区，避免索引问题
+                emptyAreas.reverse().forEach(index => {
+                    const removedArea = state.smartAssignment.selectedAreas[index];
+                    state.smartAssignment.selectedAreas.splice(index, 1);
+        
+                    // 如果删除的是当前编辑的选区，清空编辑状态
+                    if (state.smartAssignment.currentEditingArea === removedArea.id) {
+                        state.smartAssignment.currentEditingArea = null;
+                        state.smartAssignment.filterAttribute = '';
+                        state.smartAssignment.filterValues.clear();
+        
+                        const filterSelect = document.getElementById('filterAttribute');
+                        if (filterSelect) {
+                            filterSelect.value = '';
+                        }
+                        updateFilterValues();
+                    }
+                });
+        
+                // 清除所有移除样式
+                document.querySelectorAll('.seat.area-removing').forEach(seat => {
+                    seat.classList.remove('area-removing');
+                });
+        
+                if (removedCount > 0) {
+                    notify.success(`已从选区中移除 ${removedCount} 个座位${emptyAreas.length > 0 ? `，删除了 ${emptyAreas.length} 个空选区` : ''}`, {
+                        title: '移除座位',
+                        duration: 3000
+                    });
+                }
+        
+                // 退出选择模式
+                state.smartAssignment.isSelecting = false;
+                const overlay = document.getElementById('areaOverlay');
+                if (overlay) {
+                    overlay.classList.remove('active');
+                }
+        
+                // 更新显示
+                updateCapacityWarning();
+                renderAreasList();
+            }
+        
+            // 添加区域标签
+            function addAreaLabel(area, x, y) {
+                const seatMain = document.querySelector('.seat-main');
+                if (!seatMain) return;
+        
+                const label = document.createElement('div');
+                label.className = 'area-label';
+                label.textContent = `${area.filter.attribute} (${area.seats.length}座)`;
+                label.style.left = x + 'px';
+                label.style.top = y + 'px';
+                label.style.backgroundColor = area.color.border;
+                label.style.borderColor = area.color.border;
+                label.dataset.areaId = area.id;
+        
+                seatMain.appendChild(label);
+            }
+        
+            // 清空所有区域
+            function clearAllAreas() {
+                state.smartAssignment.selectedAreas = [];
+                state.smartAssignment.attributeColors = {};
+                clearAreaHighlights();
+        
+                // 移除所有区域标签
+                const labels = document.querySelectorAll('.area-label');
+                labels.forEach(label => label.remove());
+        
+                // 隐藏容量警告
+                const warningDiv = document.getElementById('capacityWarning');
+                if (warningDiv) warningDiv.style.display = 'none';
+        
+                notify.info('已清空所有选择区域', { title: '区域管理' });
+            }
+        
+            // 清除区域高亮
+            function clearAreaHighlights() {
+                const selectedSeats = document.querySelectorAll('.seat.area-selected');
+                selectedSeats.forEach(seat => {
+                    seat.classList.remove('area-selected');
+                    // 清除自定义样式
+                    seat.style.backgroundColor = '';
+                    seat.style.borderColor = '';
+                    seat.style.boxShadow = '';
+                });
+        
+                const selectingSeats = document.querySelectorAll('.seat.area-selecting');
+                selectingSeats.forEach(seat => seat.classList.remove('area-selecting'));
+        
+                const removingSeats = document.querySelectorAll('.seat.area-removing');
+                removingSeats.forEach(seat => seat.classList.remove('area-removing'));
+            }
+        
+            // 渲染选区列表
+            function renderAreasList() {
+                const areasList = document.getElementById('areasList');
+                if (!areasList) return;
+        
+                areasList.innerHTML = '';
+        
+                if (state.smartAssignment.selectedAreas.length === 0) {
+                    areasList.innerHTML = '<div style="text-align: center; color: #999; font-size: 10px; padding: 10px;">暂无选区，点击"+ 新增选区"开始创建</div>';
+                    return;
+                }
+        
+                state.smartAssignment.selectedAreas.forEach(area => {
+                    const areaItem = document.createElement('div');
+                    areaItem.className = 'area-item';
+                    areaItem.style.borderColor = area.color.border;
+                    areaItem.dataset.areaId = area.id;
+        
+                    // 添加编辑状态样式
+                    if (area.isEditing) {
+                        areaItem.classList.add('editing');
+                    }
+        
+                    // 计算符合条件的学生数量
+                    const eligibleStudents = state.order.filter(id => {
+                        const person = state.peopleById[id];
+                        if (!person || !area.filter.attribute) return false;
+                        const personValue = String(person[area.filter.attribute] || '').trim();
+                        return area.filter.values.includes(personValue);
+                    });
+        
+                    areaItem.innerHTML = `
+                        <div class="area-item-info">
+                            <div class="area-item-title">${area.name || area.filter.attribute}</div>
+                            <div class="area-item-details">${area.filter.values.join(', ')} | ${area.seats.length}座/${eligibleStudents.length}人</div>
+                        </div>
+                        <div class="area-item-actions">
+                            <button class="area-item-action area-item-change" title="更换属性">🔄</button>
+                            <button class="area-item-action area-item-remove" title="删除选区">🗑</button>
+                        </div>
+                        <div class="area-attribute-selector" id="selector-${area.id}">
+                            <!-- 动态生成属性选择器 -->
+                        </div>
+                    `;
+        
+                    // 绑定点击事件 - 开始编辑选区
+                    areaItem.addEventListener('click', function (e) {
+                        if (e.target.classList.contains('area-item-action')) return;
+                        setEditingArea(area.id);
+                        startAreaSelection(area.id);
+                    });
+        
+                    // 绑定更换属性按钮
+                    const changeBtn = areaItem.querySelector('.area-item-change');
+                    changeBtn.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        showAttributeSelector(area.id);
+                    });
+        
+                    // 绑定删除按钮
+                    const removeBtn = areaItem.querySelector('.area-item-remove');
+                    removeBtn.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        removeArea(area.id);
+                    });
+        
+                    areasList.appendChild(areaItem);
+                });
+            }
+        
+            // 切换编辑选区
+            function switchEditingArea(areaId) {
+                const area = state.smartAssignment.selectedAreas.find(a => a.id === areaId);
+                if (!area) return;
+        
+                // 更新当前编辑选区
+                state.smartAssignment.currentEditingArea = areaId;
+                state.smartAssignment.filterAttribute = area.filter.attribute;
+                state.smartAssignment.filterValues = new Set(area.filter.values);
+        
+                // 更新筛选控件
+                const filterSelect = document.getElementById('filterAttribute');
+                if (filterSelect) {
+                    filterSelect.value = area.filter.attribute;
+                }
+        
+                // 更新筛选值
+                updateFilterValues();
+        
+                // 更新选区列表显示
+                renderAreasList();
+        
+                notify.info(`已切换到编辑：${area.filter.attribute} 选区`, {
+                    title: '选区切换',
+                    duration: 2000
+                });
+            }
+        
+            // 显示属性选择器
+            function showAttributeSelector(areaId) {
+                // 隐藏所有其他选择器
+                document.querySelectorAll('.area-attribute-selector').forEach(selector => {
+                    selector.classList.remove('show');
+                });
+        
+                const selector = document.getElementById(`selector-${areaId}`);
+                if (!selector) return;
+        
+                // 生成属性选项
+                selector.innerHTML = '';
+                for (let i = 2; i < state.headers.length; i++) {
+                    const attributeName = state.headers[i];
+                    if (attributeName && attributeName.trim()) {
+                        const option = document.createElement('div');
+                        option.className = 'area-attribute-option';
+                        option.textContent = attributeName;
+                        option.addEventListener('click', function () {
+                            changeAreaAttribute(areaId, attributeName);
+                            selector.classList.remove('show');
+                        });
+                        selector.appendChild(option);
+                    }
+                }
+        
+                selector.classList.add('show');
+        
+                // 点击外部关闭
+                setTimeout(() => {
+                    document.addEventListener('click', function closeSelector(e) {
+                        if (!selector.contains(e.target)) {
+                            selector.classList.remove('show');
+                            document.removeEventListener('click', closeSelector);
+                        }
+                    });
+                }, 100);
+            }
+        
+            // 更换选区属性
+            function changeAreaAttribute(areaId, newAttribute) {
+                const areaIndex = state.smartAssignment.selectedAreas.findIndex(a => a.id === areaId);
+                if (areaIndex === -1) return;
+        
+                const area = state.smartAssignment.selectedAreas[areaIndex];
+                const oldAttribute = area.filter.attribute;
+        
+                // 获取或分配新颜色
+                let colorIndex = state.smartAssignment.attributeColors[newAttribute];
+                if (colorIndex === undefined) {
+                    colorIndex = Object.keys(state.smartAssignment.attributeColors).length % state.smartAssignment.colorPalette.length;
+                    state.smartAssignment.attributeColors[newAttribute] = colorIndex;
+                }
+                const newColor = state.smartAssignment.colorPalette[colorIndex];
+        
+                // 更新选区信息
+                area.filter.attribute = newAttribute;
+                area.filter.values = []; // 清空筛选值，需要重新选择
+                area.color = newColor;
+                area.colorIndex = colorIndex;
+        
+                // 更新座位颜色
+                area.seats.forEach(seatPos => {
+                    const seat = document.querySelector(
+                        `.seat[data-group="${seatPos.g}"][data-line="${seatPos.l}"][data-index="${seatPos.s}"]`
+                    );
+                    if (seat) {
+                        seat.style.backgroundColor = newColor.bg;
+                        seat.style.borderColor = newColor.border;
+                        seat.style.boxShadow = `0 0 8px ${newColor.border}40`;
+                    }
+                });
+        
+                // 更新区域标签
+                const label = document.querySelector(`.area-label[data-area-id="${areaId}"]`);
+                if (label) {
+                    label.textContent = `${newAttribute} (${area.seats.length}座)`;
+                    label.style.backgroundColor = newColor.border;
+                }
+        
+                // 如果当前正在编辑这个选区，更新筛选控件
+                if (state.smartAssignment.currentEditingArea === areaId) {
+                    state.smartAssignment.filterAttribute = newAttribute;
+                    state.smartAssignment.filterValues.clear();
+        
+                    const filterSelect = document.getElementById('filterAttribute');
+                    if (filterSelect) {
+                        filterSelect.value = newAttribute;
+                    }
+                    updateFilterValues();
+                }
+        
+                // 更新显示
+                renderAreasList();
+                updateCapacityWarning();
+        
+                notify.success(`已将选区属性从"${oldAttribute}"更换为"${newAttribute}"`, {
+                    title: '属性更换',
+                    duration: 3000
+                });
+            }
+        
+            // 删除选区
+            function removeArea(areaId) {
+                const areaIndex = state.smartAssignment.selectedAreas.findIndex(a => a.id === areaId);
+                if (areaIndex === -1) return;
+        
+                const area = state.smartAssignment.selectedAreas[areaIndex];
+        
+                // 移除座位高亮
+                area.seats.forEach(seatPos => {
+                    const seat = document.querySelector(
+                        `.seat[data-group="${seatPos.g}"][data-line="${seatPos.l}"][data-index="${seatPos.s}"]`
+                    );
+                    if (seat) {
+                        seat.classList.remove('area-selected');
+                        seat.style.backgroundColor = '';
+                        seat.style.borderColor = '';
+                        seat.style.boxShadow = '';
+                    }
+                });
+        
+                // 移除区域标签
+                const label = document.querySelector(`.area-label[data-area-id="${areaId}"]`);
+                if (label) {
+                    label.remove();
+                }
+        
+                // 从数组中移除
+                state.smartAssignment.selectedAreas.splice(areaIndex, 1);
+        
+                // 如果删除的是当前编辑的选区，清空编辑状态
+                if (state.smartAssignment.currentEditingArea === areaId) {
+                    state.smartAssignment.currentEditingArea = null;
+                    state.smartAssignment.filterAttribute = '';
+                    state.smartAssignment.filterValues.clear();
+        
+                    const filterSelect = document.getElementById('filterAttribute');
+                    if (filterSelect) {
+                        filterSelect.value = '';
+                    }
+                    updateFilterValues();
+                }
+        
+                // 更新显示
+                renderAreasList();
+                updateCapacityWarning();
+        
+                notify.info(`已删除选区：${area.filter.attribute}`, {
+                    title: '选区删除',
+                    duration: 2000
+                });
+            }
+        
+            // 更新容量警告
+            function updateCapacityWarning() {
+                const warningDiv = document.getElementById('capacityWarning');
+                if (!warningDiv || state.smartAssignment.selectedAreas.length === 0) {
+                    if (warningDiv) warningDiv.style.display = 'none';
+                    return;
+                }
+        
+                let totalWarnings = [];
+                let hasError = false;
+        
+                state.smartAssignment.selectedAreas.forEach(area => {
+                    // 统计符合该区域筛选条件的人数
+                    const eligibleStudents = state.order.filter(id => {
+                        const person = state.peopleById[id];
+                        if (!person || !area.filter.attribute) return false;
+                        const personValue = String(person[area.filter.attribute] || '').trim();
+                        return area.filter.values.includes(personValue);
+                    });
+        
+                    const seatCount = area.seats.length;
+                    const studentCount = eligibleStudents.length;
+        
+                    if (seatCount > studentCount) {
+                        const shortage = seatCount - studentCount;
+                        totalWarnings.push(`${area.filter.attribute}区域：座位${seatCount}个，学生${studentCount}个，将留空${shortage}个座位`);
+                        if (shortage > seatCount * 0.3) { // 超过30%的座位会留空
+                            hasError = true;
+                        }
+                    }
+                });
+        
+                if (totalWarnings.length > 0) {
+                    warningDiv.innerHTML = `<span class="warning-icon">${hasError ? '⚠' : 'ℹ'}</span>${totalWarnings.join('；')}`;
+                    warningDiv.className = hasError ? 'capacity-warning error' : 'capacity-warning';
+                    warningDiv.style.display = 'block';
+                } else {
+                    warningDiv.style.display = 'none';
+                }
+            }
+        
+            // 执行智能排位
+            function executeSmartAssignment() {
+                if (state.smartAssignment.selectedAreas.length === 0) {
+                    notify.warning('请先选择排位区域', { title: '智能排位', duration: 3000 });
+                    return;
+                }
+        
+                // 执行智能分配算法
+                performSmartAssignment();
+            }
+        
+            // 执行智能分配算法
+            function performSmartAssignment() {
+                // 保存当前的空置座位
+                const emptySeats = [];
+                for (let g = 0; g < seat_list.length; g++) {
+                    for (let l = 0; l < seat_list[g].length; l++) {
+                        for (let s = 0; s < seat_list[g][l].length; s++) {
+                            if (seat_list[g][l][s] === 'EMPTY') {
+                                emptySeats.push({ g, l, s });
+                            }
+                        }
+                    }
+                }
+        
+                // 清空现有分配
+                initSeatList();
+        
+                // 恢复空置座位
+                emptySeats.forEach(function (seat) {
+                    seat_list[seat.g][seat.l][seat.s] = 'EMPTY';
+                });
+        
+                let assignedCount = 0;
+        
+                // 为每个区域分配学生
+                state.smartAssignment.selectedAreas.forEach((area, areaIndex) => {
+                    // 筛选符合条件的学生
+                    const eligibleStudents = state.order.filter(id => {
+                        const person = state.peopleById[id];
+                        if (!person || !area.filter.attribute) return false;
+        
+                        const personValue = String(person[area.filter.attribute] || '').trim();
+                        return area.filter.values.includes(personValue);
+                    });
+        
+                    // 获取区域内可用的座位
+                    const availableSeats = area.seats.filter(seat => {
+                        return seat_list[seat.g][seat.l][seat.s] !== 'EMPTY';
+                    });
+        
+                    // 随机分配学生到区域座位
+                    const shuffledStudents = [...eligibleStudents];
+                    for (let i = shuffledStudents.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [shuffledStudents[i], shuffledStudents[j]] = [shuffledStudents[j], shuffledStudents[i]];
+                    }
+        
+                    // 如果座位多于学生，随机选择要填充的座位
+                    let seatsToFill = availableSeats;
+                    if (availableSeats.length > shuffledStudents.length) {
+                        // 打乱座位顺序，随机选择要填充的座位
+                        const shuffledSeats = [...availableSeats];
+                        for (let i = shuffledSeats.length - 1; i > 0; i--) {
+                            const j = Math.floor(Math.random() * (i + 1));
+                            [shuffledSeats[i], shuffledSeats[j]] = [shuffledSeats[j], shuffledSeats[i]];
+                        }
+                        seatsToFill = shuffledSeats.slice(0, shuffledStudents.length);
+                    }
+        
+                    // 分配学生到选定的座位
+                    const assignCount = Math.min(shuffledStudents.length, seatsToFill.length);
+                    for (let i = 0; i < assignCount; i++) {
+                        const student = shuffledStudents[i];
+                        const seat = seatsToFill[i];
+                        seat_list[seat.g][seat.l][seat.s] = student;
+                        assignedCount++;
+                    }
+                });
+        
+                // 处理未分配的学生 - 随机分配到剩余座位
+                const unassignedStudents = state.order.filter(id => {
+                    // 检查学生是否已被分配
+                    for (let g = 0; g < seat_list.length; g++) {
+                        for (let l = 0; l < seat_list[g].length; l++) {
+                            for (let s = 0; s < seat_list[g][l].length; s++) {
+                                if (seat_list[g][l][s] === id) {
+                                    return false;
+                                }
+                            }
+                        }
+                    }
+                    return true;
+                });
+        
+                // 获取剩余可用座位
+                const remainingSeats = [];
+                for (let g = 0; g < seat_list.length; g++) {
+                    for (let l = 0; l < seat_list[g].length; l++) {
+                        for (let s = 0; s < seat_list[g][l].length; s++) {
+                            if (seat_list[g][l][s] === 0) {
+                                remainingSeats.push({ g, l, s });
+                            }
+                        }
+                    }
+                }
+        
+                // 随机分配未分配的学生
+                const shuffledUnassigned = [...unassignedStudents];
+                for (let i = shuffledUnassigned.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffledUnassigned[i], shuffledUnassigned[j]] = [shuffledUnassigned[j], shuffledUnassigned[i]];
+                }
+        
+                const remainingAssignCount = Math.min(shuffledUnassigned.length, remainingSeats.length);
+                for (let i = 0; i < remainingAssignCount; i++) {
+                    const student = shuffledUnassigned[i];
+                    const seat = remainingSeats[i];
+                    seat_list[seat.g][seat.l][seat.s] = student;
+                    assignedCount++;
+                }
+        
+                // 刷新显示
+                refreshAllSeats();
+                refreshAllSeatHighlights();
+                refreshAllCorrectPositions();
+                refreshNameListHighlights();
+        
+                // 显示结果
+                const filterText = `${state.smartAssignment.filterAttribute}: ${Array.from(state.smartAssignment.filterValues).join(', ')}`;
+                notify.success(`智能排位完成！共分配 ${assignedCount} 个座位\n筛选条件: ${filterText}`, {
+                    title: '智能排位成功',
+                    duration: 5000
+                });
+        
+                // 不再自动关闭工具栏，让用户可以继续操作
+            }
+        
+            // 恢复智能排位选区
+            function restoreSmartAssignmentAreas() {
+                if (state.smartAssignment.selectedAreas.length === 0) return;
+        
+                const seatMain = document.querySelector('.seat-main');
+                if (!seatMain) return;
+        
+                // 清除现有的高亮和标签
+                clearAreaHighlights();
+                const existingLabels = seatMain.querySelectorAll('.area-label');
+                existingLabels.forEach(label => label.remove());
+        
+                // 恢复每个选区的高亮和标签
+                state.smartAssignment.selectedAreas.forEach(area => {
+                    // 确保颜色信息存在
+                    if (!area.color && area.colorIndex !== undefined) {
+                        area.color = state.smartAssignment.colorPalette[area.colorIndex];
+                    }
+        
+                    // 确保有名称
+                    if (!area.name) {
+                        area.name = `${area.filter.attribute}选区`;
+                    }
+        
+                    // 设置编辑状态
+                    area.isEditing = (area.id === state.smartAssignment.editingAreaId);
+        
+                    // 恢复座位高亮
+                    area.seats.forEach(seatPos => {
+                        const seat = document.querySelector(
+                            `.seat[data-group="${seatPos.g}"][data-line="${seatPos.l}"][data-index="${seatPos.s}"]`
+                        );
+                        if (seat && area.color) {
+                            seat.classList.add('area-selected');
+                            seat.style.backgroundColor = area.color.bg;
+                            seat.style.borderColor = area.color.border;
+                            seat.style.boxShadow = `0 0 8px ${area.color.border}40`;
+                        }
+                    });
+        
+                    // 恢复区域标签
+                    if (area.seats.length > 0) {
+                        const firstSeat = document.querySelector(
+                            `.seat[data-group="${area.seats[0].g}"][data-line="${area.seats[0].l}"][data-index="${area.seats[0].s}"]`
+                        );
+                        if (firstSeat) {
+                            const rect = firstSeat.getBoundingClientRect();
+                            const seatMainRect = seatMain.getBoundingClientRect();
+                            const labelX = rect.left - seatMainRect.left;
+                            const labelY = rect.top - seatMainRect.top;
+                            addAreaLabel(area, labelX, labelY);
+                        }
+                    }
+                });
+            }
         });
     </script>
 </head>
@@ -3744,6 +5642,11 @@
                         <option value="backward">向后移</option>
                         <option value="forward">向前移</option>
                     </select>
+                    <label for="columnDirection">换列：</label>
+                    <select id="columnDirection">
+                        <option value="right" selected>向右换列</option>
+                        <option value="left">向左换列</option>
+                    </select>
                     <button type="button" id="executeAdjust" class="adjust-btn">执行调位</button>
                 </div>
             </div>
@@ -3752,7 +5655,7 @@
         <!-- 中间内容区 -->
         <div class="middle-content">
             <!-- 座位表区域 -->
-            <div class="seatlist">
+        <div class="seatlist">
                 <!-- 座位表宽度限制容器 -->
                 <div class="seat-table-wrapper">
                     <div class="seat-table-container">
@@ -3769,9 +5672,15 @@
 
                         <!-- 座位表主体 -->
                         <div class="seat-main">
-                            <ul class="group-list">
+                            <!-- 区域选择覆盖层 -->
+                            <div class="area-selection-overlay" id="areaOverlay" style="display: none;">
+                                <div class="selection-box" id="selectionBox"></div>
+                                <canvas class="area-canvas" id="areaCanvas"></canvas>
+                            </div>
+
+            <ul class="group-list">
                                 <!-- js生成座位列表 -->
-                            </ul>
+                    </ul>
 
                             <!-- 下方标注区 -->
                             <div class="bottom-labels">
@@ -3862,8 +5771,9 @@
                     <div class="settings-group">
                         <h4>座位操作</h4>
                         <button type="button" id="clearSeats" class="action-btn">清空座位</button>
-                        <button type="button" id="confirmClear" class="action-btn confirm-btn" style="display:none;">确认清空</button>
-                        <button type="button" id="randomAssign" class="action-btn">随机排位</button>
+                        <button type="button" id="confirmClear" class="action-btn confirm-btn"
+                            style="display:none;">确认清空</button>
+                        <button type="button" id="smartAssign" class="action-btn">智能排位</button>
                     </div>
                     <div class="settings-group">
                         <h4>文件操作</h4>
@@ -3975,6 +5885,49 @@
             </div>
         </div>
     </div>
+
+    <!-- 智能排位工具栏 -->
+    <div class="smart-assignment-toolbar" id="smartToolbar" style="display: none;">
+        <div class="toolbar-content">
+            <div class="toolbar-left">
+                <div class="toolbar-section">
+                    <h4>选区管理</h4>
+                    <div class="selected-areas-panel" id="selectedAreasPanel">
+                        <div class="areas-header">
+                            <button type="button" id="addAreaBtn" class="tool-btn primary">+ 新增选区</button>
+                            <button type="button" id="clearAreasBtn" class="tool-btn secondary">清空全部</button>
+                        </div>
+                        <div class="areas-list" id="areasList">
+                            <!-- 动态生成选区列表 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="toolbar-section">
+                    <h4>标签筛选</h4>
+                    <div class="filter-controls">
+                        <select id="filterAttribute">
+                            <option value="">选择筛选属性</option>
+                        </select>
+                        <div class="filter-values" id="filterValues">
+                            <!-- 动态生成筛选值 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="toolbar-section">
+                    <h4>排位操作</h4>
+                    <div class="assignment-controls">
+                        <button type="button" id="executeSmartAssignBtn" class="tool-btn primary">执行智能排位</button>
+                        <div class="capacity-warning" id="capacityWarning" style="display: none;">
+                            <!-- 容量警告信息 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="toolbar-right">
+                <button type="button" id="closeSmartToolbarBtn" class="close-btn" title="关闭工具栏">×</button>
+            </div>
+        </div>
+        </div>
 
     <!-- 通知系统容器 -->
     <div id="notificationContainer" class="notification-container">

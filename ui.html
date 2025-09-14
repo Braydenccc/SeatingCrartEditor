@@ -83,6 +83,12 @@
 
                         <!-- 座位表主体 -->
                         <div class="seat-main">
+                            <!-- 区域选择覆盖层 -->
+                            <div class="area-selection-overlay" id="areaOverlay" style="display: none;">
+                                <div class="selection-box" id="selectionBox"></div>
+                                <canvas class="area-canvas" id="areaCanvas"></canvas>
+                            </div>
+
                             <ul class="group-list">
                                 <!-- js生成座位列表 -->
                             </ul>
@@ -178,7 +184,7 @@
                         <button type="button" id="clearSeats" class="action-btn">清空座位</button>
                         <button type="button" id="confirmClear" class="action-btn confirm-btn"
                             style="display:none;">确认清空</button>
-                        <button type="button" id="randomAssign" class="action-btn">随机排位</button>
+                        <button type="button" id="smartAssign" class="action-btn">智能排位</button>
                     </div>
                     <div class="settings-group">
                         <h4>文件操作</h4>
@@ -287,6 +293,49 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 智能排位工具栏 -->
+    <div class="smart-assignment-toolbar" id="smartToolbar" style="display: none;">
+        <div class="toolbar-content">
+            <div class="toolbar-left">
+                <div class="toolbar-section">
+                    <h4>选区管理</h4>
+                    <div class="selected-areas-panel" id="selectedAreasPanel">
+                        <div class="areas-header">
+                            <button type="button" id="addAreaBtn" class="tool-btn primary">+ 新增选区</button>
+                            <button type="button" id="clearAreasBtn" class="tool-btn secondary">清空全部</button>
+                        </div>
+                        <div class="areas-list" id="areasList">
+                            <!-- 动态生成选区列表 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="toolbar-section">
+                    <h4>标签筛选</h4>
+                    <div class="filter-controls">
+                        <select id="filterAttribute">
+                            <option value="">选择筛选属性</option>
+                        </select>
+                        <div class="filter-values" id="filterValues">
+                            <!-- 动态生成筛选值 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="toolbar-section">
+                    <h4>排位操作</h4>
+                    <div class="assignment-controls">
+                        <button type="button" id="executeSmartAssignBtn" class="tool-btn primary">执行智能排位</button>
+                        <div class="capacity-warning" id="capacityWarning" style="display: none;">
+                            <!-- 容量警告信息 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="toolbar-right">
+                <button type="button" id="closeSmartToolbarBtn" class="close-btn" title="关闭工具栏">×</button>
             </div>
         </div>
     </div>
